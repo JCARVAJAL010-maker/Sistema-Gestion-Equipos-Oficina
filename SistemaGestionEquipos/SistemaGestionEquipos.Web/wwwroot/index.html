@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OfficeManager | Inicio</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>OfficeManager</h2>
+        <p>Gestión de oficinas</p>
+
+        <nav>
+            <a href="index.html" class="active">Inicio</a>
+            <a href="equipos.html">Equipos</a>
+            <a href="empleados.html">Empleados</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <h1>Sistema de Gestión de Equipos de Oficina</h1>
+            <p>Panel de administración</p>
+        </header>
+
+        <section class="welcome">
+            <h2>Bienvenido a OfficeManager</h2>
+            <p>Administra los equipos y empleados de tu organización desde un solo lugar.</p>
+        </section>
+
+        <section class="dashboard">
+
+            <div class="card">
+                <h3>Total de equipos</h3>
+                <span id="totalEquipos">--</span>
+                <a href="equipos.html">Ver equipos</a>
+            </div>
+
+            <div class="card">
+                <h3>Total de empleados</h3>
+                <span id="totalEmpleados">--</span>
+                <a href="empleados.html">Ver empleados</a>
+            </div>
+
+            <div class="card">
+                <h3>Estado de la API</h3>
+                <span id="estadoApi">Pendiente</span>
+            </div>
+
+        </section>
+
+        <footer>
+            Sistema de Gestión de Equipos de Oficina | 2026
+        </footer>
+    </main>
+
+    <script src="/js/api.js?v=20261212"></script>
+    <script src="/js/dashboard.js?v=20261212"></script>
+</body>
+</html>

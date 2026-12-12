@@ -1,29 +1,30 @@
- # OfficeManager | Sistema de Gestión de Equipos de Oficina
 
-Proyecto final de Programación II — ITLA.
+# OfficeManager | Office Equipment Management System
 
-## Descripción
+Programming II Final Project — ITLA.
 
-OfficeManager es una aplicación web desarrollada para facilitar
-la administración de equipos de oficina y empleados dentro de
-una organización.
+## Description
 
-El sistema permite centralizar el inventario tecnológico,
-consultar el estado de los equipos e identificar a los empleados
-responsables de cada recurso.
+OfficeManager is a web application designed to simplify the
+management of office equipment and employees within an
+organization.
 
-## Funcionalidades
+The system centralizes equipment inventory, allows users to
+monitor equipment status, and identifies the employees
+responsible for each resource.
 
-- Registro, consulta, edición y eliminación de equipos.
-- Registro, consulta, edición y eliminación de empleados.
-- Asignación de equipos a empleados.
-- Gestión de estados de los equipos.
-- Búsqueda y filtrado de registros.
-- Confirmación antes de eliminar registros.
-- Panel administrativo con indicadores.
-- Visualización del estado de conexión con la API.
+## Features
 
-## Tecnologías utilizadas
+- Equipment registration, retrieval, updating, and deletion.
+- Employee registration, retrieval, updating, and deletion.
+- Equipment assignment to employees.
+- Equipment status management.
+- Record search and filtering.
+- Confirmation before deleting records.
+- Administrative dashboard with key indicators.
+- API connection status monitoring.
+
+## Technologies Used
 
 ### Backend
 
@@ -38,110 +39,111 @@ responsables de cada recurso.
 
 - HTML5
 - CSS3
-- Vanilla JavaScript (JS puro)
+- Vanilla JavaScript
 - Fetch API
 
-### Herramientas de desarrollo
+### Development Tools
 
 - Visual Studio 2022
 - Git
 - GitHub
 - GitHub Projects
 
-## Arquitectura del proyecto
+## Project Architecture
 
-El sistema utiliza una arquitectura por capas y distribuida.
+The system follows a layered and distributed architecture.
 
-- SistemaGestionEquipos.API:
-  Controladores, DTOs, endpoints y configuración.
+- **SistemaGestionEquipos.API:**  
+  Controllers, DTOs, endpoints, and application configuration.
 
-- SistemaGestionEquipos.Domain:
-  Entidades y clases base del dominio.
+- **SistemaGestionEquipos.Domain:**  
+  Domain entities and base classes.
 
-- SistemaGestionEquipos.Infrastructure:
-  Contexto de base de datos, repositorio genérico
-  y repositorios específicos.
+- **SistemaGestionEquipos.Infrastructure:**  
+  Database context, generic repository, and specific repositories.
 
-- SistemaGestionEquipos.Web:
-  Interfaz gráfica y comunicación con la API REST.
+- **SistemaGestionEquipos.Web:**  
+  User interface and communication with the REST API.
 
-El frontend y el backend se ejecutan como aplicaciones
-independientes y se comunican mediante solicitudes HTTP/HTTPS
-utilizando JSON.
+The frontend and backend run as independent applications
+and communicate through HTTP/HTTPS requests using JSON.
 
-## Entidades principales
+## Main Entities
 
-- Equipo
-- Empleado
+- `Equipo` (Equipment)
+- `Empleado` (Employee)
 
-Un empleado puede tener varios equipos asociados.
+An employee can have multiple pieces of equipment assigned
+to them through a one-to-many relationship.
 
-## Programación orientada a objetos
+## Object-Oriented Programming
 
-El proyecto implementa los siguientes conceptos:
+The project implements the following object-oriented
+programming concepts:
 
-- Clases y objetos.
-- Encapsulamiento.
-- Constructores vacíos y parametrizados.
-- Clases abstractas.
-- Métodos abstractos.
-- Herencia.
-- Polimorfismo.
-- Sobrecarga de métodos.
-- Clases genéricas.
+- Classes and objects.
+- Encapsulation.
+- Parameterless and parameterized constructors.
+- Abstract classes.
+- Abstract methods.
+- Inheritance.
+- Polymorphism.
+- Method overloading.
+- Generic classes.
 
-## API REST
+## REST API Endpoints
 
-| Método | Endpoint | Descripción |
+| Method | Endpoint | Description |
 | --- | --- | --- |
-| GET | /api/Equipos | Consultar equipos |
-| GET | /api/Equipos/{id} | Consultar equipo por ID |
-| POST | /api/Equipos | Registrar equipo |
-| PUT | /api/Equipos/{id} | Actualizar equipo |
-| DELETE | /api/Equipos/{id} | Eliminar equipo |
-| GET | /api/Empleados | Consultar empleados |
-| GET | /api/Empleados/{id} | Consultar empleado por ID |
-| POST | /api/Empleados | Registrar empleado |
-| PUT | /api/Empleados/{id} | Actualizar empleado |
-| DELETE | /api/Empleados/{id} | Eliminar empleado |
+| GET | /api/Equipos | Retrieve all equipment |
+| GET | /api/Equipos/{id} | Retrieve equipment by ID |
+| POST | /api/Equipos | Register new equipment |
+| PUT | /api/Equipos/{id} | Update equipment |
+| DELETE | /api/Equipos/{id} | Delete equipment |
+| GET | /api/Empleados | Retrieve all employees |
+| GET | /api/Empleados/{id} | Retrieve an employee by ID |
+| POST | /api/Empleados | Register a new employee |
+| PUT | /api/Empleados/{id} | Update an employee |
+| DELETE | /api/Empleados/{id} | Delete an employee |
 
-## Instalación y ejecución
+## Installation and Execution
 
-1. Clonar el repositorio.
-2. Abrir la solución en Visual Studio 2022.
-3. Restaurar los paquetes NuGet.
-4. Configurar la conexión local a SQL Server.
-5. Preparar la base de datos correspondiente.
-6. Configurar API y Web como proyectos de inicio.
-7. Ejecutar la solución.
+1. Clone the repository.
+2. Open the solution in Visual Studio 2022.
+3. Restore the NuGet packages.
+4. Configure the local SQL Server connection.
+5. Set up the corresponding database.
+6. Configure the API and Web projects as startup projects.
+7. Build and run the solution.
 
-## Control de versiones
+## Version Control
 
-El proyecto fue desarrollado mediante Git y GitHub,
-utilizando ramas de desarrollo, commits, issues
-y Pull Requests.
+The project was developed using Git and GitHub, following
+a branch-based development workflow with commits, issues,
+and pull requests.
 
-- main: versión principal.
-- develop: rama de desarrollo.
+- `main`: Main project branch.
+- `develop`: Development branch.
 
-## Estado del proyecto
+## Project Status
 
-Versión 1.0 — Proyecto académico funcional.
+**Version 1.0 — Functional Academic Project.**
 
-Se realizaron pruebas manuales de registro, consulta,
-actualización, eliminación, búsqueda y asignación de equipos,
-así como pruebas de comunicación entre el frontend y la API.
+Manual functional testing was performed to verify record
+creation, retrieval, updating, deletion, search functionality,
+equipment assignment, and communication between the
+frontend and the REST API.
 
-## Autor
+## Author
 
 **José Agustín Carvajal Contreras**
 
-- Matrícula: 2025-0913
-- Carrera: Tecnología en Desarrollo de Software
-- Institución: Instituto Tecnológico de Las Américas (ITLA)
-- Asignatura: Programación II
-- Año: 2026
+- **Student ID:** 2025-0913
+- **Degree Program:** Software Development Technology
+- **Institution:** Instituto Tecnológico de Las Américas (ITLA)
+- **Course:** Programming II
+- **Year:** 2026
 
 ---
 
-**OfficeManager — Organiza, administra y optimiza.**
+**OfficeManager — Organize, Manage, and Optimize.**

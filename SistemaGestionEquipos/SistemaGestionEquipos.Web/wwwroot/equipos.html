@@ -1,0 +1,136 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OfficeManager | Equipos</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>OfficeManager</h2>
+        <p>Gestión de oficinas</p>
+
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="equipos.html" class="active">Equipos</a>
+            <a href="empleados.html">Empleados</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+            <h1>Gestión de equipos</h1>
+            <p>Administra el inventario de equipos de oficina.</p>
+        </header>
+
+        <section class="panel">
+
+            <h2 id="tituloFormulario">Registrar equipo</h2>
+
+            <form id="formEquipo">
+
+                <input type="hidden" id="equipoId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="nombre">Nombre del equipo</label>
+                        <input type="text" id="nombre" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="marca">Marca</label>
+                        <input type="text" id="marca" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modelo">Modelo</label>
+                        <input type="text" id="modelo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="estado">Estado</label>
+
+                        <select id="estado" required>
+                            <option value="Disponible">Disponible</option>
+                            <option value="Asignado">Asignado</option>
+                            <option value="Mantenimiento">Mantenimiento</option>
+                            <option value="Dañado">Dañado</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="empleadoId">Empleado responsable</label>
+
+                        <select id="empleadoId" required>
+                            <option value="">Seleccione un empleado</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit" class="btn btn-primary">
+                        Guardar equipo
+                    </button>
+
+                    <button type="button" class="btn btn-secondary"
+                            id="cancelar">
+                        Cancelar
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p id="mensaje" role="status"></p>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="table-header">
+                <h2>Inventario de equipos</h2>
+
+                <input type="search" id="buscador"
+                       placeholder="Buscar equipo...">
+            </div>
+
+            <div class="table-responsive">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Marca</th>
+                            <th>Modelo</th>
+                            <th>Estado</th>
+                            <th>Empleado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaEquipos"></tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer>
+            Sistema de Gestión de Equipos de Oficina | 2026
+        </footer>
+
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/equipos.js"></script>
+
+</body>
+</html>

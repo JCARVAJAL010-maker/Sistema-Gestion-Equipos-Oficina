@@ -37,15 +37,16 @@ namespace SistemaGestionEquipos.API.Controllers
         [HttpPost]
         public async Task<IActionResult> Post(EmpleadoDto dto)
         {
-            var empleado = new Empleado
-            {
-                Nombre = dto.Nombre,
-                Apellido = dto.Apellido,
-                Departamento = dto.Departamento,
-                Correo = dto.Correo
-            };
+            var empleado = new Empleado(
+                dto.Nombre,
+                dto.Apellido,
+                dto.Departamento,
+                dto.Correo);
 
             await _empleadoRepository.AgregarAsync(empleado);
+
+            Console.WriteLine(
+                $"Empleado registrado: {empleado.ObtenerDescripcion(true)}");
 
             return CreatedAtAction(nameof(Get),
                 new { id = empleado.Id }, empleado);

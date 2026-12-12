@@ -1,0 +1,117 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OfficeManager | Empleados</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>OfficeManager</h2>
+        <p>Gestión de oficinas</p>
+
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="equipos.html">Equipos</a>
+            <a href="empleados.html" class="active">Empleados</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+            <h1>Gestión de empleados</h1>
+            <p>Administra los empleados de la organización.</p>
+        </header>
+
+        <section class="panel">
+
+            <h2 id="tituloFormulario">Registrar empleado</h2>
+
+            <form id="formEmpleado">
+
+                <input type="hidden" id="empleadoId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="apellido">Apellido</label>
+                        <input type="text" id="apellido" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="departamento">Departamento</label>
+                        <input type="text" id="departamento" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo" required>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        Guardar empleado
+                    </button>
+
+                    <button type="button" class="btn btn-secondary"
+                            id="cancelar">
+                        Cancelar
+                    </button>
+                </div>
+
+            </form>
+
+            <p id="mensaje" role="status"></p>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="table-header">
+                <h2>Listado de empleados</h2>
+
+                <input type="search" id="buscador"
+                       placeholder="Buscar empleado...">
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Departamento</th>
+                            <th>Correo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaEmpleados"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer>
+            Sistema de Gestión de Equipos de Oficina | 2026
+        </footer>
+
+    </main>
+
+    <script src="/js/api.js?v=4"></script>
+    <script src="/js/empleados.js?v=4"></script>
+
+</body>
+</html>

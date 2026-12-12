@@ -50,16 +50,19 @@ namespace SistemaGestionEquipos.API.Controllers
                     return BadRequest("El empleado no existe.");
             }
 
-            var equipo = new Equipo
+            var equipo = new Equipo(
+    dto.Nombre,
+    dto.Marca,
+    dto.Modelo)
             {
-                Nombre = dto.Nombre,
-                Marca = dto.Marca,
-                Modelo = dto.Modelo,
                 Estado = dto.Estado,
                 EmpleadoId = dto.EmpleadoId
             };
 
             await _equipoRepository.AgregarAsync(equipo);
+            
+            Console.WriteLine(
+    $"Equipo registrado: {equipo.ObtenerDescripcion(true)}");
 
             return CreatedAtAction(nameof(Get),
                 new { id = equipo.Id }, equipo);
